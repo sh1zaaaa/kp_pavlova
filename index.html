@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+  <div class="preloader" id="preloader">
+    <div class="preloader_spinner"></div>
+    <div class="preloader_text">Загрузка...</div>
+  </div>
+
+  <div class="page-progress" id="pageProgress"></div>
+  <canvas id="particles"></canvas>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <div class="page">
+    <header>
+      <div class="container nav">
+        <div class="logo">MEDICAL</div>
+        <ul class="nav_links">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#specialists">Специалисты</a></li>
+          <li><a href="#stats">Преимущества</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero_video1">
+          <video class="hero_video" id="heroVideo" autoplay muted loop playsinline preload="auto">
+            <source id="heroVideoSource" src="vid.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="container hero_inner">
+          <h1>MEDICAL CLINIC</h1>
+          <p>Современная клиника с индивидуальным подходом, удобной записью и сильной командой специалистов.</p>
+          <div class="hero_actions">
+            <button class="btn btn-1" data-scroll-appointment>ЗАПИСАТЬСЯ НА ПРИЁМ</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="lalaf">
+        <div class="container">
+          <div class="intro-card">
+            <h2 class="section-title" style="margin-bottom:12px;">Почему выбирают нас</h2>
+            <div class="model-inline">
+              <article class="feature">
+                <h3>Опытные врачи</h3>
+                <p>Специалисты с большим стажем, точной диагностикой и индивидуальным подходом к каждому пациенту.</p>
+              </article>
+              <model-viewer
+                src="sausage_doctor.glb"
+                alt="3D модель"
+                auto-rotate
+                camera-controls
+                shadow-intensity="1"
+                exposure="1"
+                loading="lazy">
+              </model-viewer>
+              <article class="feature">
+                <h3>Современное оборудование</h3>
+                <p>Используем актуальные технологии, чтобы сокращать время диагностики и улучшать точность лечения.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="specialists">
+        <div class="container">
+          <h2 class="section-title">Наши специалисты</h2>
+          <div class="doctors">
+            <article class="doctor">
+              <div class="doctor_photo">
+                <img src="Mask group-2.png" alt="Екатерина Михайловна">
+              </div>
+              <div class="doctor_body">
+                <div class="doctor_name">Екатерина Михайловна</div>
+                <div class="doctor_role">Кардиолог</div>
+                <button class="btn btn-1" data-doctor="Екатерина Михайловна — Кардиолог">ЗАПИСАТЬСЯ</button>
+              </div>
+            </article>
+            <article class="doctor">
+              <div class="doctor_photo">
+                <img src="Mask group.png" alt="Никита Орлов">
+              </div>
+              <div class="doctor_body">
+                <div class="doctor_name">Никита Орлов</div>
+                <div class="doctor_role">Терапевт</div>
+                <button class="btn btn-1" data-doctor="Никита Орлов — Терапевт">ЗАПИСАТЬСЯ</button>
+              </div>
+            </article>
+            <article class="doctor">
+              <div class="doctor_photo">
+                <img src="Mask group-1.png" alt="Мария Ильина">
+              </div>
+              <div class="doctor_body">
+                <div class="doctor_name">Мария Ильина</div>
+                <div class="doctor_role">Педиатр</div>
+                <button class="btn btn-1" data-doctor="Мария Ильина — Педиатр">ЗАПИСАТЬСЯ</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stats">
+        <div class="container">
+          <h2 class="section-title">Наши показатели</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat_num" data-counter="15">15</div>
+              <div class="stat_text">лет опыта у ведущих специалистов</div>
+            </div>
+            <div class="stat">
+              <div class="stat_num" data-counter="98">98</div>
+              <div class="stat_text">процентов довольных пациентов</div>
+            </div>
+            <div class="stat">
+              <div class="stat_num" data-counter="24">24</div>
+              <div class="stat_text">часа онлайн-запись и поддержка через сайт</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <h2 class="section-title">Запись к врачу</h2>
+          <div class="form-wrap">
+            <p>После отправления заявки дождитесь подтверждения.</p>
+            <div class="form-progress-wrap">
+              <div class="form-progress" id="formProgress"></div>
+            </div>
+            <form id="appointmentForm">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" type="text" placeholder="Введите имя" required>
+              </div>
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" placeholder="+7 (999) 999-99-99" required>
+              </div>
+              <div class="field">
+                <label for="doctor">Выберите врача</label>
+                <select id="doctor" name="doctor" required>
+                  <option value="">Выберите специалиста</option>
+                  <option value="Екатерина Михайловна — Кардиолог">Екатерина Михайловна — Кардиолог</option>
+                  <option value="Никита Орлов — Терапевт">Никита Орлов — Терапевт</option>
+                  <option value="Мария Ильина — Педиатр">Мария Ильина — Педиатр</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="date">Дата</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" name="comment" rows="4" placeholder="Опишите жалобу или пожелания"></textarea>
+              </div>
+              <button class="btn btn-1" type="submit" style="width:100%;margin-top:8px;">ЗАПИСАТЬСЯ НА ПРИЁМ</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="promo-section">
+        <div class="container">
+          <div class="promo-card">
+            <h3>Ваш персональный промокод</h3>
+            <p id="promoText">Нажмите на кнопку, чтобы получить промокод на первый приём.</p>
+            <div class="promo-code-preview" id="promoPreview">--------</div>
+            <button class="btn btn-1" style="width:100%;margin-top:8px;" id="promoBtn">ПОЛУЧИТЬ КОД</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer_inner">
+          <div class="footer_col">
+            <div class="footer_title">Контакты</div>
+            <ul class="footer_links">
+              <li><a>+7 (800) 123-45-67</a></li>
+              <li><a>info@medical.ru</a></li>
+              <li><a>г. Оренбург, ул. Чкалова, 1</a></li>
+              <li><a>Пн–Пт: 8:00 – 20:00</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal_card">
+      <h3>Заявка отправлена!</h3>
+      <p id="modalText">Мы скоро свяжемся с вами.</p>
+      <button class="btn btn-1" style="width:100%;margin-top:8px;" id="modalClose">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
